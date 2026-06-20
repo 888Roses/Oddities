@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "oddities",
+  "version": "${version}",
+  "name": "Copperer",
+  "description": "",
+  "authors": [
+    "Rosenoire T."
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/oddities/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "dev.rosenoire.oddities.client.OdditiesClient"
+    ],
+    "main": [
+      "dev.rosenoire.oddities.common.Oddities"
+    ]
+  },
+  "mixins": [
+    "oddities.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
