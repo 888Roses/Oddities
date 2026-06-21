@@ -1,0 +1,5 @@
+{
+  "item.oddities.atlas": "Atlas",
+  "item.oddities.atlas.description": "Hold navigation items and cycles through them",
+  "item.oddities.atlas.description.selection": "Selecting %s"
+}

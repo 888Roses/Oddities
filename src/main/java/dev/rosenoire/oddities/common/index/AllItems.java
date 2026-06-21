@@ -1,0 +1,45 @@
+package dev.rosenoire.oddities.common.index;
+
+import dev.rosenoire.oddities.common.Oddities;
+import dev.rosenoire.oddities.common.content.atlas.component.AtlasComponent;
+import dev.rosenoire.oddities.common.content.atlas.AtlasItem;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import org.jspecify.annotations.NonNull;
+
+import java.util.function.Function;
+import java.util.function.UnaryOperator;
+
+public interface AllItems {
+    Item ATLAS = create(
+            "atlas", AtlasItem::new,
+            properties -> properties
+                    .stacksTo(1)
+                    .component(AllComponents.ATLAS, AtlasComponent.definition(16))
+    );
+
+    static void register() {
+    }
+
+    private static <I extends Item> @NonNull I create(
+            @NonNull String name,
+            @NonNull Function<Item.Properties, I> factory,
+            Item.@NonNull Properties properties
+    ) {
+        var identifier = Oddities.id(name);
+        var resourceKey = ResourceKey.create(Registries.ITEM, identifier);
+        properties.setId(resourceKey);
+        return Registry.register(BuiltInRegistries.ITEM, resourceKey, factory.apply(properties));
+    }
+
+    private static <I extends Item> @NonNull I create(
+            @NonNull String name,
+            @NonNull Function<Item.Properties, I> factory,
+            @NonNull UnaryOperator<Item.Properties> propertyBuilder
+    ) {
+        return create(name, factory, propertyBuilder.apply(new Item.Properties()));
+    }
+}
