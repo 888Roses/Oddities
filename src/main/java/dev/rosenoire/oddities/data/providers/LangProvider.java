@@ -25,7 +25,7 @@ public class LangProvider extends FabricLanguageProvider {
         this.currentTranslation = translationBuilder;
 
         this.add(AllItems.ATLAS, "Atlas");
-        this.add(AllItems.ATLAS, ".description", "Hold navigation items and cycles through them");
+        this.add(AllItems.ATLAS, ".description", "Holds navigation items and cycles through them");
         this.add(AllItems.ATLAS, ".description.selection", "Selecting %s");
     }
 
