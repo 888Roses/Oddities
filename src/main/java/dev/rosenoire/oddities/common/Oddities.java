@@ -3,6 +3,7 @@ package dev.rosenoire.oddities.common;
 import dev.rosenoire.oddities.common.index.AllComponents;
 import dev.rosenoire.oddities.common.index.AllItemTags;
 import dev.rosenoire.oddities.common.index.AllItems;
+import dev.rosenoire.oddities.common.index.AllVillagerTrades;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
@@ -19,5 +20,6 @@ public class Oddities implements ModInitializer {
         AllComponents.register();
         AllItems.register();
         AllItemTags.register();
+        AllVillagerTrades.register();
     }
 }

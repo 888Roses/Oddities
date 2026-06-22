@@ -1,11 +1,10 @@
 package dev.rosenoire.oddities.data;
 
-import dev.rosenoire.oddities.data.providers.ItemTagProvider;
-import dev.rosenoire.oddities.data.providers.LangProvider;
-import dev.rosenoire.oddities.data.providers.ModelProvider;
-import dev.rosenoire.oddities.data.providers.RecipeProvider;
+import dev.rosenoire.oddities.data.providers.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 import org.jspecify.annotations.NonNull;
 
 public class OdditiesDataGenerator implements DataGeneratorEntrypoint {
@@ -16,5 +15,12 @@ public class OdditiesDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ModelProvider::new);
         pack.addProvider(RecipeProvider::new);
         pack.addProvider(ItemTagProvider::new);
+        pack.addProvider(VillagerTradeProvider::new);
+        pack.addProvider(VillagerTradeTagProvider::new);
+    }
+
+    @Override
+    public void buildRegistry(@NonNull RegistrySetBuilder registryBuilder) {
+        registryBuilder.add(Registries.VILLAGER_TRADE, VillagerTradeProvider::bootstrap);
     }
 }

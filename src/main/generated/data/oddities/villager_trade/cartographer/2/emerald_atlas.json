@@ -1,0 +1,11 @@
+{
+  "gives": {
+    "id": "oddities:atlas"
+  },
+  "reputation_discount": 0.3,
+  "wants": {
+    "count": 8.0,
+    "id": "minecraft:emerald"
+  },
+  "xp": 6.0
+}
