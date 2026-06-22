@@ -67,11 +67,10 @@ public abstract class MapItemMixin implements AtlasCompatibleItem {
         var pos = new BlockPos.MutableBlockPos();
         var below = new BlockPos.MutableBlockPos();
 
-        var mapHeights = new Integer[MAP_SIZE * MAP_SIZE];
-        var mapColors = new MapColor[MAP_SIZE * MAP_SIZE];
+        boolean foundConsecutiveChanges = false;
 
         for (var imageX = playerImageX - radius + 1; imageX < playerImageX + radius; imageX++) {
-            if ((imageX & 15) != (holdingPlayer.step & 15)) {
+            if ((imageX & 15) != (holdingPlayer.step & 15) && !foundConsecutiveChanges) {
                 continue;
             }
 
@@ -133,71 +132,37 @@ public abstract class MapItemMixin implements AtlasCompatibleItem {
                             }
 
                             data.checkBanners(level, pos.getX(), pos.getZ());
-
-                            if (false) {
-                                var biome = level.getBiome(pos);
-
-                                if (biome.is(BiomeTags.WATER_ON_MAP_OUTLINES)) colorCount.add(MapColor.WATER);
-                                else if (biome.is(BiomeTags.IS_FOREST)) colorCount.add(MapColor.COLOR_GREEN);
-                                else if (biome.is(BiomeTags.IS_BEACH) || biome.is(BiomeTags.HAS_VILLAGE_DESERT)) {
-                                    colorCount.add(MapColor.SAND);
-                                } else if (biome.is(BiomeTags.IS_SAVANNA)) colorCount.add(MapColor.COLOR_LIGHT_GREEN);
-                                else if (biome.is(BiomeTags.IS_BADLANDS)) colorCount.add(MapColor.TERRACOTTA_ORANGE);
-                                else if (biome.is(BiomeTags.HAS_VILLAGE_PLAINS))
-                                    colorCount.add(MapColor.TERRACOTTA_LIGHT_GREEN);
-
-                                continue;
-                            }
-
                             colorCount.add(state.getMapColor(level, pos));
                         }
                     }
                 }
 
+                var distanceToPlayerSqr = Mth.square(imageX - playerImageX) + Mth.square(imageY - playerImageY);
+                boolean ditherBlack = distanceToPlayerSqr > (radius - 2) * (radius - 2);
+
                 var packedIndex = imageX + imageY * MAP_SIZE;
-                if (packedIndex >= 0) {
-                    var position = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, pos.getX(), pos.getZ()) + 1;
-                    mapHeights[packedIndex] = position;
+                if (packedIndex >= 0 && distanceToPlayerSqr < radius * radius && (!ditherBlack || (imageX + imageY & 1) != 0)) {
+                    var color = Iterables.getFirst(Multisets.copyHighestCountFirst(colorCount), MapColor.NONE);
 
+                    pos.setY(chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, pos.getX(), pos.getZ()));
+                    var o = level.getBlockState(pos);
+                    var n = level.getBlockState(pos.north());
+                    var e = level.getBlockState(pos.east());
+                    var s = level.getBlockState(pos.south());
+                    var w = level.getBlockState(pos.west());
 
-                    mapColors[packedIndex] = Iterables.getFirst(Multisets.copyHighestCountFirst(colorCount), MapColor.NONE);
+                    MapColor.Brightness brightness;
+
+                    if (n.isAir() || e.isAir() || s.isAir() || w.isAir()) {
+                        brightness = s.isAir() || w.isAir() ? MapColor.Brightness.LOWEST : MapColor.Brightness.LOW;
+                    } else if (!n.is(o.getBlock()) || !s.is(o.getBlock()) || !w.is(o.getBlock())) {
+                        brightness = !s.is(o.getBlock()) ? MapColor.Brightness.LOW : MapColor.Brightness.NORMAL;
+                    } else {
+                        brightness = MapColor.Brightness.HIGH;
+                    }
+
+                    foundConsecutiveChanges |= data.updateColor(imageX, imageY, color.getPackedId(brightness));
                 }
-            }
-        }
-
-        for (var x = 0; x < MAP_SIZE; x++) {
-            for (var y = 0; y < MAP_SIZE; y++) {
-                var o = mapHeights[x + y * MAP_SIZE];
-                if (o == null) continue;
-
-                var e = x + 1 >= MAP_SIZE ? null : mapHeights[(x + 1) + y * MAP_SIZE];
-                var w = x - 1 < 0 ? null : mapHeights[(x - 1) + y * MAP_SIZE];
-                var s = y + 1 >= MAP_SIZE ? null : mapHeights[x + (y + 1) * MAP_SIZE];
-                var n = y - 1 < 0 ? null : mapHeights[x + (y - 1) * MAP_SIZE];
-
-                if (e == null) e = o;
-                if (w == null) w = o;
-                if (s == null) s = o;
-                if (n == null) n = o;
-
-                var laplacian = s + e + n + w - 4f * o;
-
-                var isShaded = w > e || s > n;
-                var isLine = laplacian >= 0.25f;
-
-                var brightness = MapColor.Brightness.NORMAL;
-
-                if (isLine) {
-                    brightness = MapColor.Brightness.LOWEST;
-                } else {
-                    if (s > n || w > e) brightness = MapColor.Brightness.HIGH;
-                    if (n > s || e > w) brightness = MapColor.Brightness.LOW;
-                }
-
-                var color = mapColors[x + y * MAP_SIZE];
-                if (color == null) color = MapColor.NONE;
-
-                data.updateColor(x, y, color.getPackedId(brightness));
             }
         }
     }
