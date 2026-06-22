@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "map.MapItemMixin",
-    "map.MapItemSavedDataMixin"
+    "map.MapItemSavedDataMixin",
+    "map.ServerPlayerMixin"
   ],
   "client": [
     "map.MapColorMixin"

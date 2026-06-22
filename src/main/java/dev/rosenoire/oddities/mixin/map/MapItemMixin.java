@@ -6,6 +6,7 @@ import com.google.common.collect.Multisets;
 import dev.rosenoire.oddities.common.content.atlas.AtlasCompatibleItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.ARGB;
