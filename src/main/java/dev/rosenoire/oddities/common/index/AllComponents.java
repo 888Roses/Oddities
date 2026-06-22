@@ -24,8 +24,7 @@ public interface AllComponents {
             @NonNull String name,
             @NonNull DataComponentType<C> type
     ) {
-        var identifier = Oddities.id(name);
-        var resourceKey = ResourceKey.create(Registries.DATA_COMPONENT_TYPE, identifier);
+        var resourceKey = Oddities.resourceKey(Registries.DATA_COMPONENT_TYPE, name);
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, resourceKey, type);
     }
 

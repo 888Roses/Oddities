@@ -7,7 +7,6 @@ import dev.rosenoire.oddities.common.index.AllItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -51,7 +50,17 @@ public class AtlasItem extends Item {
             @NonNull SlotAccess carriedItem
     ) {
         // Normal click on the item.
-        if (other.isEmpty() && clickAction == ClickAction.PRIMARY) return false;
+        if (other.isEmpty() && clickAction == ClickAction.PRIMARY) {
+            var component = self.get(AllComponents.ATLAS);
+            if (component != null) {
+                // TODO: Play unselect sound
+                var builder = component.builder();
+                builder.setIndexUnclamped(-1);
+                self.set(AllComponents.ATLAS, builder.build());
+            }
+
+            return false;
+        }
 
         var component = self.get(AllComponents.ATLAS);
         if (component == null) return false;
@@ -59,8 +68,12 @@ public class AtlasItem extends Item {
         if (clickAction == ClickAction.PRIMARY && !other.isEmpty()) {
             var mutable = component.builder();
 
-            if (slot.allowModification(player) && mutable.tryInsert(other, player)) this.playInsertSound(player);
-            else this.playInsertFailSound(player);
+            //noinspection RedundantIfStatement
+            if (slot.allowModification(player) && mutable.tryInsert(other, player)) {
+                this.playInsertSound(player, other, true);
+            } else {
+                this.playInsertSound(player, other, false);
+            }
 
             self.set(AllComponents.ATLAS, mutable.build());
             this.broadcastChangesOnContainerMenu(player);
@@ -72,7 +85,7 @@ public class AtlasItem extends Item {
                 var removed = mutable.tryRemove();
 
                 if (removed.isPresent()) {
-                    this.playRemoveOneSound(player);
+                    this.playRemoveOneSound(player, removed.get());
                     carriedItem.set(removed.get());
                 }
             }
@@ -99,8 +112,12 @@ public class AtlasItem extends Item {
         var mutable = component.builder();
 
         if (clickAction == ClickAction.PRIMARY && !other.isEmpty()) {
-            if (mutable.tryTransfer(slot, player)) this.playInsertSound(player);
-            else this.playInsertFailSound(player);
+            //noinspection RedundantIfStatement
+            if (mutable.tryTransfer(slot, player)) {
+                this.playInsertSound(player, slot.getItem(), true);
+            } else {
+                this.playInsertSound(player, slot.getItem(), false);
+            }
 
             self.set(AllComponents.ATLAS, mutable.build());
             this.broadcastChangesOnContainerMenu(player);
@@ -112,7 +129,7 @@ public class AtlasItem extends Item {
                 var remainder = slot.safeInsert(removed.get());
 
                 if (remainder.getCount() > 0) mutable.tryInsert(remainder, player);
-                else this.playRemoveOneSound(player);
+                else this.playRemoveOneSound(player, removed.get());
             }
 
             self.set(AllComponents.ATLAS, mutable.build());
@@ -170,13 +187,17 @@ public class AtlasItem extends Item {
 
         var isSuccess = mutable.incrementIndex(player.isCrouching() ? -1 : 1);
 
-        if (isSuccess) this.playSelectSound(player);
-        else this.playSelectFailSound(player);
+        mutable.selectedItem().ifPresentOrElse(
+                selectedItem -> {
+                    player.sendOverlayMessage(Component.translatable(
+                            Language.key(AllItems.ATLAS, ".description.selection"),
+                            selectedItem.getStyledHoverName()
+                    ).withStyle(ChatFormatting.GRAY));
 
-        mutable.selectedItem().ifPresent(selectedItem -> player.sendOverlayMessage(Component.translatable(
-                Language.key(AllItems.ATLAS, ".description.selection"),
-                selectedItem.getStyledHoverName()
-        ).withStyle(ChatFormatting.GRAY)));
+                    this.playSelectSound(player, selectedItem, isSuccess);
+                },
+                () -> AtlasCompatibleItem.playGenericSelectSound(player, isSuccess)
+        );
 
         var itemStack = player.getItemInHand(hand);
         itemStack.set(AllComponents.ATLAS, mutable.build());
@@ -206,29 +227,19 @@ public class AtlasItem extends Item {
                 );
     }
 
-    private void playRemoveOneSound(@NonNull Player player) {
-        // TODO: Custom sound!
-        player.playSound(SoundEvents.BUNDLE_REMOVE_ONE);
+    private void playRemoveOneSound(@NonNull Player player, @NonNull ItemStack itemStack) {
+        if (itemStack.getItem() instanceof AtlasCompatibleItem item) item.playRemoveSound(player);
+        else AtlasCompatibleItem.playGenericRemoveSound(player);
     }
 
-    private void playInsertSound(@NonNull Player player) {
-        // TODO: Custom sound!
-        player.playSound(SoundEvents.BUNDLE_INSERT);
+    private void playInsertSound(@NonNull Player player, @NonNull ItemStack itemStack, boolean isSuccess) {
+        if (itemStack.getItem() instanceof AtlasCompatibleItem item) item.playInsertSound(player, isSuccess);
+        else AtlasCompatibleItem.playGenericInsertSound(player, isSuccess);
     }
 
-    private void playInsertFailSound(@NonNull Player player) {
-        // TODO: Custom sound!
-        player.playSound(SoundEvents.BUNDLE_INSERT_FAIL);
-    }
-
-    private void playSelectSound(@NonNull Player player) {
-        // TODO: Custom sound!
-        player.playSound(SoundEvents.LODESTONE_COMPASS_LOCK);
-    }
-
-    private void playSelectFailSound(@NonNull Player player) {
-        // TODO: Custom sound!
-        player.playSound(SoundEvents.LODESTONE_BREAK);
+    private void playSelectSound(@NonNull Player player, ItemStack itemStack, boolean isSuccess) {
+        if (itemStack.getItem() instanceof AtlasCompatibleItem item) item.playSelectSound(player, isSuccess);
+        else AtlasCompatibleItem.playGenericSelectSound(player, isSuccess);
     }
 
     private void broadcastChangesOnContainerMenu(@NonNull Player player) {

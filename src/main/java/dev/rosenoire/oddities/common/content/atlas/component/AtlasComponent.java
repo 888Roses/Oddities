@@ -36,7 +36,7 @@ public record AtlasComponent(@NonNull List<ItemStack> items, int capacity, int i
     );
 
     public static @NonNull AtlasComponent definition(int maxCapacity) {
-        return new AtlasComponent(List.of(), maxCapacity, 0);
+        return new AtlasComponent(List.of(), maxCapacity, -1);
     }
 
     public float getDelta() {

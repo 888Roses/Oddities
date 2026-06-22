@@ -1,11 +1,10 @@
 package dev.rosenoire.oddities.common;
 
-import dev.rosenoire.oddities.common.index.AllComponents;
-import dev.rosenoire.oddities.common.index.AllItemTags;
-import dev.rosenoire.oddities.common.index.AllItems;
-import dev.rosenoire.oddities.common.index.AllVillagerTrades;
+import dev.rosenoire.oddities.common.index.*;
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import org.jspecify.annotations.NonNull;
 
 public class Oddities implements ModInitializer {
@@ -13,6 +12,10 @@ public class Oddities implements ModInitializer {
 
     public static @NonNull Identifier id(@NonNull String name) {
         return Identifier.fromNamespaceAndPath(MOD_ID, name);
+    }
+
+    public static <T> @NonNull ResourceKey<T> resourceKey(@NonNull ResourceKey<? extends Registry<T>> registry, @NonNull String name) {
+        return ResourceKey.create(registry, id(name));
     }
 
     @Override

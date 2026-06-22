@@ -4,6 +4,7 @@
   "package": "dev.rosenoire.oddities.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "compass.CompassItemMixin",
     "map.MapItemMixin",
     "map.MapItemSavedDataMixin",
     "map.ServerPlayerMixin"

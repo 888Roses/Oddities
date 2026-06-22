@@ -29,8 +29,7 @@ public interface AllItems {
             @NonNull Function<Item.Properties, I> factory,
             Item.@NonNull Properties properties
     ) {
-        var identifier = Oddities.id(name);
-        var resourceKey = ResourceKey.create(Registries.ITEM, identifier);
+        var resourceKey = Oddities.resourceKey(Registries.ITEM, name);
         properties.setId(resourceKey);
         return Registry.register(BuiltInRegistries.ITEM, resourceKey, factory.apply(properties));
     }
