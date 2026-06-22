@@ -67,7 +67,8 @@ public abstract class MapItemMixin implements AtlasCompatibleItem {
         var pos = new BlockPos.MutableBlockPos();
         var below = new BlockPos.MutableBlockPos();
 
-        var colors = new MapColor[MAP_SIZE * MAP_SIZE];
+        var mapHeights = new Integer[MAP_SIZE * MAP_SIZE];
+        var mapColors = new MapColor[MAP_SIZE * MAP_SIZE];
 
         for (var imageX = playerImageX - radius + 1; imageX < playerImageX + radius; imageX++) {
             if ((imageX & 15) != (holdingPlayer.step & 15)) {
@@ -155,53 +156,48 @@ public abstract class MapItemMixin implements AtlasCompatibleItem {
 
                 var packedIndex = imageX + imageY * MAP_SIZE;
                 if (packedIndex >= 0) {
-                    colors[packedIndex] = Iterables.getFirst(Multisets.copyHighestCountFirst(colorCount), MapColor.NONE);
+                    var position = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, pos.getX(), pos.getZ()) + 1;
+                    mapHeights[packedIndex] = position;
+
+
+                    mapColors[packedIndex] = Iterables.getFirst(Multisets.copyHighestCountFirst(colorCount), MapColor.NONE);
                 }
             }
         }
 
-        var outlineFading = 1.04F;
-
         for (var x = 0; x < MAP_SIZE; x++) {
             for (var y = 0; y < MAP_SIZE; y++) {
-                var center = colors[x + y * MAP_SIZE];
+                var o = mapHeights[x + y * MAP_SIZE];
+                if (o == null) continue;
 
-                if (center == null) {
-                    continue;
+                var e = x + 1 >= MAP_SIZE ? null : mapHeights[(x + 1) + y * MAP_SIZE];
+                var w = x - 1 < 0 ? null : mapHeights[(x - 1) + y * MAP_SIZE];
+                var s = y + 1 >= MAP_SIZE ? null : mapHeights[x + (y + 1) * MAP_SIZE];
+                var n = y - 1 < 0 ? null : mapHeights[x + (y - 1) * MAP_SIZE];
+
+                if (e == null) e = o;
+                if (w == null) w = o;
+                if (s == null) s = o;
+                if (n == null) n = o;
+
+                var laplacian = s + e + n + w - 4f * o;
+
+                var isShaded = w > e || s > n;
+                var isLine = laplacian >= 0.25f;
+
+                var brightness = MapColor.Brightness.NORMAL;
+
+                if (isLine) {
+                    brightness = MapColor.Brightness.LOWEST;
+                } else {
+                    if (s > n || w > e) brightness = MapColor.Brightness.HIGH;
+                    if (n > s || e > w) brightness = MapColor.Brightness.LOW;
                 }
 
-                var right = x + 1 >= MAP_SIZE ? null : colors[(x + 1) + y * MAP_SIZE];
-                var left = x - 1 < 0 ? null : colors[(x - 1) + y * MAP_SIZE];
-                var up = y + 1 >= MAP_SIZE ? null : colors[x + (y + 1) * MAP_SIZE];
-                var down = y - 1 < 0 ? null : colors[x + (y - 1) * MAP_SIZE];
+                var color = mapColors[x + y * MAP_SIZE];
+                if (color == null) color = MapColor.NONE;
 
-                if (right == null) right = MapColor.NONE;
-                if (left == null) left = MapColor.NONE;
-                if (up == null) up = MapColor.NONE;
-                if (down == null) down = MapColor.NONE;
-
-                var center_r = ARGB.red(ARGB.greyscale(center.col)) / 255f;
-                var right_r = ARGB.red(ARGB.greyscale(right.col)) / 255f;
-                var left_r = ARGB.red(ARGB.greyscale(left.col)) / 255f;
-                var up_r = ARGB.red(ARGB.greyscale(up.col)) / 255f;
-                var down_r = ARGB.red(ARGB.greyscale(down.col)) / 255f;
-
-                var left_difference = Math.pow(Math.abs(center_r - left_r), outlineFading);
-                var right_difference = Math.pow(Math.abs(center_r - right_r), outlineFading);
-                var up_difference = Math.pow(Math.abs(center_r - up_r), outlineFading);
-                var down_difference = Math.pow(Math.abs(center_r - down_r), outlineFading);
-                var total_difference = Math.clamp((left_difference + right_difference + up_difference + down_difference) / 4f, 0, 1);
-
-                MapColor.Brightness brightness;
-
-                var fractionalBrightness = total_difference * 1.5f;
-
-                var isShaded = left_difference > right_difference || up_difference > down_difference;
-                if (fractionalBrightness >= 0.5f) brightness = isShaded ? MapColor.Brightness.LOWEST : MapColor.Brightness.LOW;
-                else if (fractionalBrightness >= 0.25f) brightness = isShaded ? MapColor.Brightness.LOW : MapColor.Brightness.NORMAL;
-                else brightness = isShaded ? MapColor.Brightness.NORMAL : MapColor.Brightness.HIGH;
-
-                data.updateColor(x, y, center.getPackedId(brightness));
+                data.updateColor(x, y, color.getPackedId(brightness));
             }
         }
     }
