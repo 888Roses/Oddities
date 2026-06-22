@@ -10,21 +10,21 @@ import org.spongepowered.asm.mixin.Mixin;
 public class MapColorMixin {
     @WrapMethod(method = "calculateARGBColor")
     private int calculateARGBColor$sepia(MapColor.Brightness brightness, Operation<Integer> original) {
-        var colour = original.call(brightness);
+        final int[] PALETTE = new int[]{
+                0x99876c, // LOW
+                0xb8a382, // NORMAL
+                0xd6be96, // HIGH
+                0x8b785b, // LOWEST
+        };
 
-        var inputRed = ARGB.red(colour);
-        var inputGreen = ARGB.green(colour);
-        var inputBlue = ARGB.blue(colour);
+        if ((Object) this == MapColor.NONE) {
+            return 0;
+        }
 
-        var outputRed = Math.round((inputRed * 0.393F) + (inputGreen * 0.769F) + (inputBlue * 0.189F));
-        var outputGreen = Math.round((inputRed * 0.349F) + (inputGreen * 0.686F) + (inputBlue * 0.168F));
-        var outputBlue = Math.round((inputRed * 0.272F) + (inputGreen * 0.534F) + (inputBlue * 0.131F));
+        // return ARGB.color(brightness.modifier, brightness.modifier, brightness.modifier);
 
-        return ARGB.color(
-                ARGB.alpha(colour),
-                Math.clamp(outputRed, 0, 255),
-                Math.clamp(outputGreen, 0, 255),
-                Math.clamp(outputBlue, 0, 255 )
-        );
+        var originalColour = original.call(brightness);
+        var alpha = ARGB.alpha(originalColour);
+        return ARGB.color(alpha, PALETTE[brightness.ordinal()]);
     }
 }
