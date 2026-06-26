@@ -1,4 +1,4 @@
-package dev.rosenoire.oddities.client.content.index;
+package dev.rosenoire.oddities.client.index;
 
 import dev.rosenoire.oddities.api.client.SimpleTooltipComponent;
 import dev.rosenoire.oddities.client.content.atlas.AtlasTooltipComponent;

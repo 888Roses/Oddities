@@ -1,4 +1,4 @@
-package dev.rosenoire.oddities.client.content.index;
+package dev.rosenoire.oddities.client.index;
 
 import com.mojang.serialization.MapCodec;
 import dev.rosenoire.oddities.client.content.atlas.AtlasIsOpen;
