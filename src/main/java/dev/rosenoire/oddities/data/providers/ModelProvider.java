@@ -39,6 +39,7 @@ public class ModelProvider extends FabricModelProvider {
 
         this.generated(AllItems.RULER);
         this.generated(AllItems.BABY_SQUID_BUCKET);
+        this.generated(AllItems.BABY_GLOW_SQUID_BUCKET);
     }
 
     private @NonNull Identifier createModel(@NonNull Item item, @NonNull String suffix, @NonNull ModelTemplate template) {

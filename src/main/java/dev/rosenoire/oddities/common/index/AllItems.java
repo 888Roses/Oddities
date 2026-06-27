@@ -51,6 +51,20 @@ public interface AllItems {
                     .component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)
     );
 
+    Item BABY_GLOW_SQUID_BUCKET = create(
+            // TODO: Use a custom sound!
+            "baby_glow_squid_bucket",
+            properties -> new BabyMobBucketItem(
+                    EntityType.GLOW_SQUID,
+                    Fluids.WATER,
+                    SoundEvents.BUCKET_EMPTY_AXOLOTL,
+                    properties
+            ),
+            properties -> properties
+                    .stacksTo(1)
+                    .component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)
+    );
+
     static void register() {
     }
 

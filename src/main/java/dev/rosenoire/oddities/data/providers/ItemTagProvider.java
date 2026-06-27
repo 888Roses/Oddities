@@ -23,9 +23,11 @@ public class ItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(Items.FILLED_MAP);
 
         valueLookupBuilder(CommonItemTags.BUCKETS)
-                .add(AllItems.BABY_SQUID_BUCKET);
+                .add(AllItems.BABY_SQUID_BUCKET)
+                .add(AllItems.BABY_GLOW_SQUID_BUCKET);
 
         valueLookupBuilder(CommonItemTags.BUCKETS_ENTITY_WATER)
-                .add(AllItems.BABY_SQUID_BUCKET);
+                .add(AllItems.BABY_SQUID_BUCKET)
+                .add(AllItems.BABY_GLOW_SQUID_BUCKET);
     }
 }

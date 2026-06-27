@@ -2,6 +2,7 @@
   "item.oddities.atlas": "Atlas",
   "item.oddities.atlas.description": "Holds navigation items and cycles through them",
   "item.oddities.atlas.description.selection": "Selecting %s",
+  "item.oddities.baby_glow_squid_bucket": "Bucket of Baby Glow Squid",
   "item.oddities.baby_squid_bucket": "Bucket of Baby Squid",
   "item.oddities.ruler": "Ruler",
   "item.oddities.ruler.description": "Measures the distance between two points"

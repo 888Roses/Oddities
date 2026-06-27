@@ -32,6 +32,7 @@ public class LangProvider extends FabricLanguageProvider {
         this.add(AllItems.RULER, ".description", "Measures the distance between two points");
 
         this.add(AllItems.BABY_SQUID_BUCKET, "Bucket of Baby Squid");
+        this.add(AllItems.BABY_GLOW_SQUID_BUCKET, "Bucket of Baby Glow Squid");
     }
 
     private void add(@NonNull Item item, @NonNull String name) {

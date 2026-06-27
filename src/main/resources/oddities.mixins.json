@@ -4,9 +4,10 @@
   "package": "dev.rosenoire.oddities.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "baby_bucket.AgeableMobMixin",
     "baby_bucket.BucketableMixin",
     "baby_bucket.MobBucketItemMixin",
-    "baby_bucket.AgeableMobMixin",
+    "baby_bucket.implementation.GlowSquidMixin",
     "baby_bucket.implementation.SquidMixin",
     "compass.CompassItemMixin",
     "map.MapItemMixin",
