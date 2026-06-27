@@ -7,7 +7,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -39,6 +41,13 @@ public class RecipeProvider extends FabricRecipeProvider {
                         .define('x', Items.STICK)
                         .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
                         .group("multi_bench")
+                        .save(output);
+
+                // FIXME: Use a custom or common tag for the seeds so that every type of seed is taken into account!
+                shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.DIRT)
+                        .requires(Items.COARSE_DIRT)
+                        .requires(ItemTags.VILLAGER_PLANTABLE_SEEDS)
+                        .unlockedBy(getHasName(Items.COARSE_DIRT), has(Items.COARSE_DIRT))
                         .save(output);
             }
         };

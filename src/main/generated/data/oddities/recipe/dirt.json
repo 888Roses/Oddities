@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:coarse_dirt",
+    "#minecraft:villager_plantable_seeds"
+  ],
+  "result": {
+    "id": "minecraft:dirt"
+  }
+}
