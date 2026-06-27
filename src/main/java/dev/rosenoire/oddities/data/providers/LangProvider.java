@@ -33,6 +33,7 @@ public class LangProvider extends FabricLanguageProvider {
 
         this.add(AllItems.BABY_SQUID_BUCKET, "Bucket of Baby Squid");
         this.add(AllItems.BABY_GLOW_SQUID_BUCKET, "Bucket of Baby Glow Squid");
+        this.add(AllItems.BABY_DOLPHIN_BUCKET, "Bucket of Baby Dolphin");
     }
 
     private void add(@NonNull Item item, @NonNull String name) {

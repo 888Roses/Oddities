@@ -14,7 +14,7 @@ public interface AllItemCategories {
             output.insertBefore(Items.FISHING_ROD, AllItems.RULER);
             output.insertBefore(Items.BUNDLE, AllItems.ATLAS);
 
-            output.insertBefore(Items.TADPOLE_BUCKET, AllItems.BABY_SQUID_BUCKET, AllItems.BABY_GLOW_SQUID_BUCKET);
+            output.insertBefore(Items.TADPOLE_BUCKET, AllItems.BABY_SQUID_BUCKET, AllItems.BABY_GLOW_SQUID_BUCKET, AllItems.BABY_DOLPHIN_BUCKET);
         });
     }
 
