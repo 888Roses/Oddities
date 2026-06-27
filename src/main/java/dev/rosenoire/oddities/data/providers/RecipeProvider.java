@@ -1,5 +1,6 @@
 package dev.rosenoire.oddities.data.providers;
 
+import dev.rosenoire.oddities.api.tags.CommonItemTags;
 import dev.rosenoire.oddities.common.index.AllItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -43,10 +44,9 @@ public class RecipeProvider extends FabricRecipeProvider {
                         .group("multi_bench")
                         .save(output);
 
-                // FIXME: Use a custom or common tag for the seeds so that every type of seed is taken into account!
                 shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.DIRT)
                         .requires(Items.COARSE_DIRT)
-                        .requires(ItemTags.VILLAGER_PLANTABLE_SEEDS)
+                        .requires(CommonItemTags.SEEDS)
                         .unlockedBy(getHasName(Items.COARSE_DIRT), has(Items.COARSE_DIRT))
                         .save(output);
             }
