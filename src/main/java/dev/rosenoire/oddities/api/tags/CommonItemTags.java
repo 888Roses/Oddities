@@ -8,6 +8,8 @@ import org.jspecify.annotations.NonNull;
 
 public interface CommonItemTags {
     TagKey<Item> SEEDS = c("seeds");
+    TagKey<Item> BUCKETS = c("buckets");
+    TagKey<Item> BUCKETS_ENTITY_WATER = c("buckets/entity_water");
 
     private static @NonNull TagKey<Item> c(@NonNull String name) {
         return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", name));

@@ -25,6 +25,7 @@
   "mixins": [
     "oddities.mixins.json"
   ],
+  "accessWidener": "oddities.classtweaker",
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",

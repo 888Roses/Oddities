@@ -13,6 +13,8 @@ public interface AllItemCategories {
         createFor(CreativeModeTabs.TOOLS_AND_UTILITIES, output -> {
             output.insertBefore(Items.FISHING_ROD, AllItems.RULER);
             output.insertBefore(Items.BUNDLE, AllItems.ATLAS);
+
+            output.insertBefore(Items.TADPOLE_BUCKET, AllItems.BABY_SQUID_BUCKET);
         });
     }
 
