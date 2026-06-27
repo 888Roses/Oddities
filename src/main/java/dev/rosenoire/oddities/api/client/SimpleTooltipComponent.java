@@ -25,7 +25,7 @@ public interface SimpleTooltipComponent<T extends TooltipComponent> extends Clie
 
     @Override
     default int getHeight(@NonNull Font font) {
-        return font.wordWrapHeight(this.description(), MAX_WIDTH);
+        return font.wordWrapHeight(this.description(), MAX_WIDTH) + 2;
     }
 
     @Override

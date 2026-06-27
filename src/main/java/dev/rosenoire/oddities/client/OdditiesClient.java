@@ -1,8 +1,6 @@
 package dev.rosenoire.oddities.client;
 
-import dev.rosenoire.oddities.client.index.AllConditionalItemModelProperties;
-import dev.rosenoire.oddities.client.index.AllHudElements;
-import dev.rosenoire.oddities.client.index.AllTooltipComponents;
+import dev.rosenoire.oddities.client.index.*;
 import net.fabricmc.api.ClientModInitializer;
 
 public class OdditiesClient implements ClientModInitializer {
@@ -11,5 +9,8 @@ public class OdditiesClient implements ClientModInitializer {
         AllHudElements.register();
         AllTooltipComponents.register();
         AllConditionalItemModelProperties.register();
+        AllItemCategories.register();
+        AllClientCallbacks.register();
+        AllClientPacketReceivers.register();
     }
 }

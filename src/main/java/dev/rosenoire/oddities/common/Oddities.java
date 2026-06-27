@@ -24,5 +24,7 @@ public class Oddities implements ModInitializer {
         AllItems.register();
         AllItemTags.register();
         AllVillagerTrades.register();
+        AllPackets.register();
+        AllCallbacks.register();
     }
 }

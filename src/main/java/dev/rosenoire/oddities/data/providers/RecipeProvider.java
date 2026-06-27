@@ -32,6 +32,14 @@ public class RecipeProvider extends FabricRecipeProvider {
                         .requires(Items.LODESTONE)
                         .unlockedBy(getHasName(Items.LODESTONE), has(Items.LODESTONE))
                         .save(output);
+
+                shaped(RecipeCategory.TOOLS, AllItems.RULER)
+                        .pattern(" x")
+                        .pattern("x ")
+                        .define('x', Items.STICK)
+                        .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+                        .group("multi_bench")
+                        .save(output);
             }
         };
     }

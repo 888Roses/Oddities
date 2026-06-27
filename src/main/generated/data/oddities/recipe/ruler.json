@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "multi_bench",
+  "key": {
+    "x": "minecraft:stick"
+  },
+  "pattern": [
+    " x",
+    "x "
+  ],
+  "result": {
+    "id": "oddities:ruler"
+  }
+}

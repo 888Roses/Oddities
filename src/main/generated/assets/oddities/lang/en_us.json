@@ -3,5 +3,5 @@
   "item.oddities.atlas.description": "Holds navigation items and cycles through them",
   "item.oddities.atlas.description.selection": "Selecting %s",
   "item.oddities.ruler": "Ruler",
-  "item.oddities.ruler.description": "Measures distance between two points"
+  "item.oddities.ruler.description": "Measures the distance between two points"
 }
