@@ -22,6 +22,7 @@ public class Oddities implements ModInitializer {
     public void onInitialize() {
         AllComponents.register();
         AllItems.register();
+        AllCompostableItems.register();
         AllItemTags.register();
         AllBlockTags.register();
         AllVillagerTrades.register();
