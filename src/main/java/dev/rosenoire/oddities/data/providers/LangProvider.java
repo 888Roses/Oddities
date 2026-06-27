@@ -27,6 +27,9 @@ public class LangProvider extends FabricLanguageProvider {
         this.add(AllItems.ATLAS, "Atlas");
         this.add(AllItems.ATLAS, ".description", "Holds navigation items and cycles through them");
         this.add(AllItems.ATLAS, ".description.selection", "Selecting %s");
+
+        this.add(AllItems.RULER, "Ruler");
+        this.add(AllItems.RULER, ".description", "Measures the distance between two points");
     }
 
     private void add(@NonNull Item item, @NonNull String name) {

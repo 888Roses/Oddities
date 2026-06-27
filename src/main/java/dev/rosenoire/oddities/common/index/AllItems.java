@@ -3,6 +3,7 @@ package dev.rosenoire.oddities.common.index;
 import dev.rosenoire.oddities.common.Oddities;
 import dev.rosenoire.oddities.common.content.atlas.component.AtlasComponent;
 import dev.rosenoire.oddities.common.content.atlas.AtlasItem;
+import dev.rosenoire.oddities.common.content.ruler.RulerItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -19,6 +20,12 @@ public interface AllItems {
             properties -> properties
                     .stacksTo(1)
                     .component(AllComponents.ATLAS, AtlasComponent.definition(16))
+    );
+
+    Item RULER = create(
+            "ruler", RulerItem::new,
+            properties -> properties
+                    .stacksTo(1)
     );
 
     static void register() {

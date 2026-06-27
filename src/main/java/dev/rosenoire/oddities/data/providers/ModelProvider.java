@@ -36,6 +36,8 @@ public class ModelProvider extends FabricModelProvider {
                         ItemModelUtils.plainModel(createModel(AllItems.ATLAS, "_close"))
                 )
         );
+
+        this.generated(AllItems.RULER);
     }
 
     private @NonNull Identifier createModel(@NonNull Item item, @NonNull String suffix, @NonNull ModelTemplate template) {
