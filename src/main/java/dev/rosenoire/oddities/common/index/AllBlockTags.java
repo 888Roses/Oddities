@@ -7,10 +7,6 @@ import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
 public interface AllBlockTags {
-    TagKey<Block> GLASS = create("glass");
-    TagKey<Block> STAINED_GLASS = create("stained_glass");
-    TagKey<Block> ALL_GLASS = create("all_glass");
-
     static void register() {
     }
 
