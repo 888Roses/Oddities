@@ -1,11 +1,10 @@
-package dev.rosenoire.oddities.mixin.baby_bucket.implementation;
+package dev.rosenoire.oddities.mixin.baby_bucket;
 
 import dev.rosenoire.oddities.common.content.baby_bucket.BabyBucketable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
