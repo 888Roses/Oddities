@@ -2,6 +2,7 @@ package dev.rosenoire.oddities.common.content.ruler;
 
 import dev.rosenoire.oddities.api.math.Vec3Segment;
 import dev.rosenoire.oddities.client.content.ruler.networking.SyncRulerProxyS2C;
+import dev.rosenoire.oddities.common.index.AllComponents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
@@ -52,6 +53,10 @@ public class RulerProxy implements AttackBlockCallback {
             @NonNull BlockPos pos,
             @NonNull Direction direction
     ) {
+        if (!player.getItemInHand(hand).has(AllComponents.RULER)) {
+            return InteractionResult.PASS;
+        }
+
         if (phase != RulerPhase.NOT_USING) {
             phase = RulerPhase.NOT_USING;
             segment = Vec3Segment.IDENTITY;
