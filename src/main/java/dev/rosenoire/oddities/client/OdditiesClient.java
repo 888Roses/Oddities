@@ -12,5 +12,6 @@ public class OdditiesClient implements ClientModInitializer {
         AllItemCategories.register();
         AllClientCallbacks.register();
         AllClientPacketReceivers.register();
+        AllDebugEntries.register();
     }
 }
