@@ -40,6 +40,10 @@ public class RulerItem extends Item {
             @NonNull Entity owner,
             @Nullable EquipmentSlot slot
     ) {
+        if (slot != EquipmentSlot.MAINHAND) {
+            return;
+        }
+
         Optional.of(itemStack)
                 .map(stack -> stack.get(AllComponents.RULER))
                 .ifPresent(ruler -> ruler.tick(owner));
