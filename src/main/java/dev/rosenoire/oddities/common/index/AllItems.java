@@ -3,12 +3,14 @@ package dev.rosenoire.oddities.common.index;
 import dev.rosenoire.oddities.common.Oddities;
 import dev.rosenoire.oddities.common.content.atlas.component.AtlasComponent;
 import dev.rosenoire.oddities.common.content.atlas.AtlasItem;
+import dev.rosenoire.oddities.common.content.ruler.RulerComponent;
 import dev.rosenoire.oddities.common.content.ruler.RulerItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Function;
@@ -26,6 +28,8 @@ public interface AllItems {
             "ruler", RulerItem::new,
             properties -> properties
                     .stacksTo(1)
+                    .component(AllComponents.RULER, new RulerComponent())
+                    .sword(ToolMaterial.WOOD, 1f, -2)
     );
 
     static void register() {

@@ -2,6 +2,7 @@ package dev.rosenoire.oddities.common.index;
 
 import dev.rosenoire.oddities.common.Oddities;
 import dev.rosenoire.oddities.common.content.atlas.component.AtlasComponent;
+import dev.rosenoire.oddities.common.content.ruler.RulerComponent;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,6 +16,10 @@ public interface AllComponents {
     DataComponentType<AtlasComponent> ATLAS = create("atlas", builder -> builder
             .persistent(AtlasComponent.CODEC)
             .networkSynchronized(AtlasComponent.NETWORK_CODEC)
+    );
+
+    DataComponentType<RulerComponent> RULER = create("ruler", builder -> builder
+            .persistent(RulerComponent.CODEC)
     );
 
     static void register() {
