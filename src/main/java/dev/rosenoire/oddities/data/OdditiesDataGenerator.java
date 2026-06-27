@@ -15,6 +15,7 @@ public class OdditiesDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(ModelProvider::new);
         pack.addProvider(RecipeProvider::new);
         pack.addProvider(ItemTagProvider::new);
+        pack.addProvider(BlockTagProvider::new);
         pack.addProvider(VillagerTradeProvider::new);
         pack.addProvider(VillagerTradeTagProvider::new);
     }
