@@ -7,6 +7,8 @@ import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
 public interface AllBlockTags {
+    TagKey<Block> AUTO_STEP = create("auto_step");
+
     static void register() {
     }
 

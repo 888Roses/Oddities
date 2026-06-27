@@ -10,7 +10,8 @@
     "map.ServerPlayerMixin"
   ],
   "client": [
-    "map.MapColorMixin"
+    "map.MapColorMixin",
+    "path_block.LivingEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
